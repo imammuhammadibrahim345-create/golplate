@@ -61,4 +61,10 @@ app.get("/", (req,res) => {
   res.sendFile(require("path").join(__dirname, "index.html"));
 });
 app.use(require("express").static(__dirname));
+app.get("/style.css", (req,res) => {
+  res.sendFile(require("path").join(__dirname, "style.css"));
+});
+app.get("/scripts.js", (req,res) => {
+  res.sendFile(require("path").join(__dirname, "scripts.js"));
+});
 module.exports = app;
