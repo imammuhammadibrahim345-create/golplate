@@ -57,3 +57,8 @@ app.get("/api/orders",auth,asyncRoute(async(req,res)=>{let sql,args=[];if(req.us
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:"Server error. Check server logs."});});
 const port=Number(process.env.PORT)||3000;
 app.listen(port,()=>console.log(`Goldplate server listening on http://localhost:${port}`));
+app.get("/", (req,res) => {
+  res.sendFile(require("path").join(__dirname, "index.html"));
+});
+app.use(require("express").static(__dirname));
+module.exports = app;
