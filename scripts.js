@@ -30,3 +30,49 @@ document.getElementById("authForm").addEventListener("submit",async e=>{e.preven
 document.getElementById("checkoutBtn").addEventListener("click",()=>{const lines=cart.map(x=>`${x.qty} × ${x.name}: ${naira(x.qty*x.price)}`).join("\n");alert("ORDER SUMMARY\n\n"+lines+"\n\nFood subtotal: "+naira(cart.reduce((s,x)=>s+x.qty*x.price,0))+"\n\nCheckout API and delivery fee calculation must be configured before taking live orders.");});
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();showRole("customer");
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));}
+// ADMIN - Change this password to YOUR secret password
+const ADMIN_PASSWORD = "goldplate123";
+
+function adminLogin() {
+  const pass = document.getElementById("adminPass").value;
+  if (pass === ADMIN_PASSWORD) {
+    document.getElementById("adminPanel").style.display = "block";
+    alert("Welcome Admin!");
+    loadAllBanks();
+  } else {
+    alert("Wrong password");
+  }
+}
+
+async function adminAddBank() {
+  const body = {
+    restaurantName: document.getElementById("adminResName").value,
+    bankName: document.getElementById("adminBankName").value,
+    accountName: document.getElementById("adminAccName").value,
+    accountNumber: document.getElementById("adminAccNumber").value,
+    currency: document.getElementById("adminCurrency").value,
+    type: document.getElementById("adminType").value
+  };
+  const res = await fetch("/api/payment-accounts", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (data.success) { alert("Bank Added for " + body.restaurantName); loadAllBanks(); }
+  else alert(data.error);
+}
+
+async function loadAllBanks() {
+  const res = await fetch("/api/payment-accounts");
+  const banks = await res.json();
+  document.getElementById("allBanksList").innerHTML = banks.map(b => `
+    <div style="border:1px solid #ccc;padding:8px;margin:5px;border-radius:8px">
+      <b>${b.restaurantName}</b> - ${b.bankName} (${b.currency})<br>
+      ${b.accountName} - ${b.accountNumber}<br>
+      <button onclick="deleteBank(${b.id})">Delete</button>
+    </div>
+  `).join("") || "No banks yet";
+}
+
+async function deleteBank(id) {
+  if (!confirm("Delete this bank?")) return;
+  await fetch("/api/payment-accounts/" + id, { method: "DELETE" });
+  loadAllBanks();
+}
