@@ -68,3 +68,6 @@ app.get("/scripts.js", (req,res) => {
   res.sendFile(require("path").join(__dirname, "scripts.js"));
 });
 module.exports = app;
+app.use(express.json());
+const transactionsRoutes = require("./routes/transactions");
+app.use("/api", transactionsRoutes);
