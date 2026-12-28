@@ -64,3 +64,34 @@
   <script src="/scripts.js"></script>
 </body>
 </html>
+<!-- ADMIN ONLY -->
+<h2>🔐 Admin - Manage Banks</h2>
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login as Admin</button>
+
+<div id="adminPanel" style="display:none; border:2px solid gold; padding:15px; margin-top:10px;">
+  <h3>Add Bank For ANY Restaurant</h3>
+  <input id="adminResName" placeholder="Restaurant Name e.g. Mama Kitchen"><br><br>
+  <input id="adminBankName" placeholder="Bank / Wallet e.g. Opay, GTB, Wise"><br><br>
+  <input id="adminAccName" placeholder="Account Name"><br><br>
+  <input id="adminAccNumber" placeholder="Account Number / Wallet / PayPal Email"><br><br>
+  <select id="adminCurrency">
+    <option value="NGN">NGN - Naira</option>
+    <option value="USD">USD - Dollar</option>
+    <option value="EUR">EUR - Euro</option>
+    <option value="GBP">GBP - Pounds</option>
+  </select><br><br>
+  <select id="adminType">
+    <option value="bank">Bank</option>
+    <option value="opay">OPay</option>
+    <option value="moniepoint">Moniepoint</option>
+    <option value="palmpay">PalmPay</option>
+    <option value="kuda">Kuda</option>
+    <option value="dollar">Dollar / Wise / PayPal</option>
+    <option value="wallet">Other Wallet</option>
+  </select><br><br>
+  <button onclick="adminAddBank()">Add Bank</button>
+
+  <h3>All Banks - Admin View</h3>
+  <div id="allBanksList">Login to see</div>
+</div>
