@@ -95,3 +95,34 @@
   <h3>All Banks - Admin View</h3>
   <div id="allBanksList">Login to see</div>
 </div>
+<h3>💳 Add Payment Account - Receive Money</h3>
+<form id="addBankForm">
+  <input id="resName" placeholder="Restaurant Name" required><br><br>
+  <select id="bankType">
+    <option value="bank">Nigerian Bank</option>
+    <option value="opay">OPay</option>
+    <option value="moniepoint">Moniepoint</option>
+    <option value="palmpay">PalmPay</option>
+    <option value="kuda">Kuda</option>
+    <option value="dollar">Dollar Account - Wise / PayPal / USD Bank</option>
+  </select><br><br>
+  <select id="bankName">
+    <option>GTBank</option><option>Access Bank</option><option>FirstBank</option><option>UBA</option><option>Zenith</option><option>OPay</option><option>Moniepoint</option><option>PalmPay</option><option>Kuda</option><option>Wise</option><option>PayPal</option><option>Chase - USA</option><option>Barclays - UK</option><option>Other</option>
+  </select><br><br>
+  <input id="accName" placeholder="Account Name e.g. Mama Kitchen Ltd" required><br><br>
+  <input id="accNumber" placeholder="Account Number / Wallet / Email for PayPal" required><br><br>
+  <select id="currency">
+    <option value="NGN">NGN - Naira 🇳🇬</option>
+    <option value="USD">USD - Dollar 🇺🇸</option>
+    <option value="EUR">EUR - Euro 🇪🇺</option>
+    <option value="GBP">GBP - Pounds 🇬🇧</option>
+    <option value="GHS">GHS - Ghana Cedis 🇬🇭</option>
+    <option value="KES">KES - Kenya 🇰🇪</option>
+    <option value="ZAR">ZAR - South Africa 🇿🇦</option>
+  </select><br><br>
+  <button type="submit">Add Account</button>
+</form>
+<div id="myAccounts"></div>
+
+<h3>🧾 Customer Checkout - Choose How To Pay</h3>
+<div id="payOptions">Select restaurant to see payment options</div>
