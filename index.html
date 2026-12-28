@@ -1,20 +1,19 @@
-<link rel="stylesheet" href="...">
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="Discover restaurants and order food across Kano.">
-  <title>GOLDPLATE | Restaurant Marketplace</title>
-  <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#111111">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Discover local and international foods, restaurants and drinks with Goldplate Version 2.">
+  <title>GOLDPLATE V2 | Global Restaurant Marketplace</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">G</span><span>GOLD<span class="gold">PLATE</span></span></a>
     <nav><a href="#discover">Discover</a><a href="#how">How it works</a><a href="#dashboard">Dashboard</a></nav>
-    <div class="top-actions"><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-gold" id="registerOpen">Join marketplace</button></div>
+    <div class="top-actions"><span id="accountStatus" class="account-status" aria-live="polite"></span><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-gold" id="registerOpen">Join marketplace</button><button class="btn btn-outline hidden" id="logoutButton">Log out</button></div>
   </header>
 
   <main>
@@ -41,15 +40,39 @@
       <div class="steps"><article><span>01</span><h3>Choose</h3><p>Browse verified restaurant partners and their menus.</p></article><article><span>02</span><h3>Order</h3><p>Add meals to your cart and confirm your delivery details.</p></article><article><span>03</span><h3>Enjoy</h3><p>Follow your order status and receive your food.</p></article></div>
     </section>
 
-    <section class="section dashboard-section" id="dashboard">
-      <div class="section-heading"><div><p class="eyebrow">OPERATIONS CENTRE</p><h2>Marketplace dashboard preview</h2></div><span class="muted">Role-based workspace</span></div>
+    <section class="section dashboard-section hidden" id="dashboard">
+      <div class="section-heading"><div><p class="eyebrow">OPERATIONS CENTRE</p><h2>Marketplace dashboard preview</h2></div><span class="muted" id="workspaceRole">Private workspace</span></div>
       <div class="dashboard-layout">
         <aside class="side-nav" id="roleNav">
           <button class="role-link selected" data-role="customer">Customer</button><button class="role-link" data-role="restaurant">Restaurant</button><button class="role-link" data-role="delivery">Delivery</button><button class="role-link" data-role="finance">Finance</button><button class="role-link" data-role="support">Support</button><button class="role-link" data-role="admin">Administrator</button>
         </aside>
-        <div class="dashboard-content"><div class="dash-top"><div><small class="muted">WORKSPACE</small><h3 id="dashTitle">Customer dashboard</h3></div><span class="status-pill">DEMO PREVIEW</span></div><div class="metric-grid" id="metricGrid"></div><div class="dash-panel"><h4 id="panelTitle">Your recent activity</h4><div id="panelContent"></div></div></div>
+        <div class="dashboard-content"><div class="dash-top"><div><small class="muted">WORKSPACE</small><h3 id="dashTitle">Customer dashboard</h3></div><span class="status-pill">DEMO PREVIEW</span></div><div class="metric-grid" id="metricGrid"></div><div class="dash-panel"><h4 id="panelTitle">Your recent activity</h4><div id="panelContent"></div></div>
+          <section id="adminTools" class="admin-tools hidden">
+            <h3>Administrator catalogue & payments</h3>
+            <p class="muted">Add food from any continent, update prices, and configure the payment instructions customers can see.</p>
+            <form id="foodAdminForm" class="admin-form">
+              <h4>Add a food item</h4>
+              <label>Restaurant<select id="foodRestaurant" required><option value="">Load approved restaurants</option></select></label>
+              <label>Food name<input id="foodName" required maxlength="160" placeholder="e.g. Sushi platter"></label>
+              <label>Description<input id="foodDescription" placeholder="Food details"></label>
+              <div class="admin-form-grid"><label>Continent<select id="foodContinent"><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select></label><label>Country<input id="foodCountry" value="Nigeria" required></label></div>
+              <div class="admin-form-grid"><label>Cuisine/category<input id="foodCuisine" value="Nigerian" required></label><label>Category<input id="foodCategory" value="Meals" required></label></div>
+              <div class="admin-form-grid"><label>Price<input id="foodPrice" type="number" min="0" step="0.01" required></label><label>Currency<input id="foodCurrency" value="NGN" maxlength="3" required></label></div>
+              <label>Food image URL (optional)<input id="foodImage" type="url" placeholder="https://... (optional)"></label><label>Or upload food photo<input id="foodImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <button class="btn btn-gold" type="submit">Add food to catalogue</button><p id="foodAdminMessage" class="form-note" role="status"></p>
+            </form>
+            <form id="paymentAdminForm" class="admin-form">
+              <h4>Add a customer payment option</h4>
+              <div class="admin-form-grid"><label>Display name<input id="payName" required placeholder="e.g. OPay transfer"></label><label>Type<input id="payType" required placeholder="bank_transfer / gateway"></label></div>
+              <div class="admin-form-grid"><label>Currency<input id="payCurrency" value="NGN" maxlength="3" required></label><label>Bank/provider name<input id="payBank" placeholder="OPay, PalmPay, bank name"></label></div>
+              <label>Account name<input id="payAccountName"></label><label>Account number<input id="payAccountNumber"></label><label>Customer instructions<textarea id="payInstructions" rows="2" placeholder="How customers should pay"></textarea></label>
+              <button class="btn btn-gold" type="submit">Save payment option</button><p id="paymentAdminMessage" class="form-note" role="status"></p>
+            </form>
+            <div class="admin-form"><h4>Existing food catalogue</h4><div id="adminFoodList"></div><h4>Customer payment options</h4><div id="adminPaymentList"></div></div>
+          </section></div>
       </div>
-      <p class="fine-print">Dashboard figures and sample orders are demonstration data. Sign-in and API services require backend setup.</p>
+      <p class="fine-print" id="dashboardNote">Sign in to access the dashboard assigned to your account. Some sample figures are demonstration data.</p>
+    <button class="btn btn-outline hidden" id="passkeySetup" type="button">Enable fingerprint / face / device passkey</button>
     </section>
 
     <section class="cta"><div><p class="eyebrow">RESTAURANT PARTNERS</p><h2>Own a restaurant in Kano?</h2><p class="muted">Bring your menu online and manage orders from one place.</p></div><button class="btn btn-gold" id="partnerOpen">Register your restaurant</button></section>
@@ -58,78 +81,24 @@
   <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GOLD<span class="gold">PLATE</span></span></a><p>© <span id="year"></span> Goldplate Marketplace. Built for local food businesses.</p><p class="muted">Demo brand name — confirm availability before commercial use.</p></footer>
 
   <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card"><button class="close" id="modalClose" aria-label="Close">×</button><p class="eyebrow">GOLDPLATE ACCOUNT</p><h2 id="modalTitle">Create your account</h2><form id="authForm"><label>Full name<input id="fullName" required minlength="2" placeholder="Your name"></label><label>Email address<input id="email" required type="email" placeholder="you@example.com"></label><label>Password<input id="password" required type="password" minlength="8" placeholder="At least 8 characters"></label><label>Account type<select id="accountRole"><option value="customer">Customer</option><option value="restaurant">Restaurant owner</option><option value="delivery">Delivery agent</option></select></label><button class="btn btn-gold full" type="submit">Continue</button><p class="form-note" id="authMessage">Connect the backend and database to enable account creation.</p></form></div>
+    <div class="modal-card"><button class="close" id="modalClose" aria-label="Close">×</button><p class="eyebrow">GOLDPLATE ACCOUNT</p><h2 id="modalTitle">Sign in</h2>
+      <form id="authForm" novalidate>
+        <label id="nameField" class="hidden">Full name<input id="fullName" minlength="2" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input id="email" required type="email" autocomplete="email" maxlength="255" placeholder="you@example.com"></label>
+        <label>Password<input id="password" required type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="Enter your password"></label>
+        <label id="roleField" class="hidden">Account type<select id="accountRole"><option value="customer">Customer</option><option value="restaurant">Restaurant owner</option><option value="delivery">Delivery agent</option></select></label>
+        <button class="btn btn-gold full" id="authSubmit" type="submit">Sign in</button>
+        <div id="googleSignIn" class="google-signin"></div>
+        <button class="btn btn-outline full" id="passkeyLogin" type="button">Use fingerprint / face / device passkey</button>
+        <p class="form-note">Passkeys use your phone’s supported screen-lock, fingerprint or face verification. Set one up after signing in.</p>
+        <p class="form-note" id="authMessage" role="status" aria-live="polite">Sign in with your registered email and password.</p>
+        <p class="auth-switch" id="authSwitch">New here? <button type="button" id="switchAuthMode">Create an account</button></p>
+      </form>
+    </div>
   </div>
   <div class="cart-bar" id="cartBar"><span><b id="cartCount">0</b> items · <b id="cartTotal">₦0</b></span><button class="btn btn-gold" id="checkoutBtn">View order</button></div>
-  <script src="/scripts.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="scripts.js"></script>
 </body>
 </html>
-<!-- ADMIN ONLY -->
-<h2>🔐 Admin - Manage Banks</h2>
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Login as Admin</button>
-
-<div id="adminPanel" style="display:none; border:2px solid gold; padding:15px; margin-top:10px;">
-  <h3>Add Bank For ANY Restaurant</h3>
-  <input id="adminResName" placeholder="Restaurant Name e.g. Mama Kitchen"><br><br>
-  <input id="adminBankName" placeholder="Bank / Wallet e.g. Opay, GTB, Wise"><br><br>
-  <input id="adminAccName" placeholder="Account Name"><br><br>
-  <input id="adminAccNumber" placeholder="Account Number / Wallet / PayPal Email"><br><br>
-  <select id="adminCurrency">
-    <option value="NGN">NGN - Naira</option>
-    <option value="USD">USD - Dollar</option>
-    <option value="EUR">EUR - Euro</option>
-    <option value="GBP">GBP - Pounds</option>
-  </select><br><br>
-  <select id="adminType">
-    <option value="bank">Bank</option>
-    <option value="opay">OPay</option>
-    <option value="moniepoint">Moniepoint</option>
-    <option value="palmpay">PalmPay</option>
-    <option value="kuda">Kuda</option>
-    <option value="dollar">Dollar / Wise / PayPal</option>
-    <option value="wallet">Other Wallet</option>
-  </select><br><br>
-  <button onclick="adminAddBank()">Add Bank</button>
-
-  <h3>All Banks - Admin View</h3>
-  <div id="allBanksList">Login to see</div>
-</div>
-<h3>💳 Add Payment Account - Receive Money</h3>
-<form id="addBankForm">
-  <input id="resName" placeholder="Restaurant Name" required><br><br>
-  <select id="bankType">
-    <option value="bank">Nigerian Bank</option>
-    <option value="opay">OPay</option>
-    <option value="moniepoint">Moniepoint</option>
-    <option value="palmpay">PalmPay</option>
-    <option value="kuda">Kuda</option>
-    <option value="dollar">Dollar Account - Wise / PayPal / USD Bank</option>
-  </select><br><br>
-  <select id="bankName">
-    <option>GTBank</option><option>Access Bank</option><option>FirstBank</option><option>UBA</option><option>Zenith</option><option>OPay</option><option>Moniepoint</option><option>PalmPay</option><option>Kuda</option><option>Wise</option><option>PayPal</option><option>Chase - USA</option><option>Barclays - UK</option><option>Other</option>
-  </select><br><br>
-  <input id="accName" placeholder="Account Name e.g. Mama Kitchen Ltd" required><br><br>
-  <input id="accNumber" placeholder="Account Number / Wallet / Email for PayPal" required><br><br>
-  <select id="currency">
-    <option value="NGN">NGN - Naira 🇳🇬</option>
-    <option value="USD">USD - Dollar 🇺🇸</option>
-    <option value="EUR">EUR - Euro 🇪🇺</option>
-    <option value="GBP">GBP - Pounds 🇬🇧</option>
-    <option value="GHS">GHS - Ghana Cedis 🇬🇭</option>
-    <option value="KES">KES - Kenya 🇰🇪</option>
-    <option value="ZAR">ZAR - South Africa 🇿🇦</option>
-  </select><br><br>
-  <button type="submit">Add Account</button>
-</form>
-<div id="myAccounts"></div>
-
-<h3>🧾 Customer Checkout - Choose How To Pay</h3>
-<div id="payOptions">Select restaurant to see payment options</div>
-<!-- Business WhatsApp -->
-<a href="https://wa.me/2348000000000?text=Hello%20GoldPlate%2C%20I%20want%20to%20order" 
-   target="_blank" 
-   style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;font-weight:bold;text-decoration:none;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
-   💬 WhatsApp Us
-</a>
-</body>
